@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth">
+  <aside class="pitch">
+    <h2>All your files, safe in one box.</h2>
+    <ul>
+      <li>Upload any type of file</li>
+      <li>Find it quickly by name</li>
+      <li>Download it when you need it</li>
+    </ul>
+  </aside>
+  <section class="form">
+    <h1>{{ "Create account" if mode == "register" else "Welcome back" }}</h1>
+    {% if created %}<p class="note ok">Account created. Log in to continue.</p>{% endif %}
+    {% if error %}<p class="note bad" role="alert">{{ error }}</p>{% endif %}
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      {% if mode == "register" %}<label>Name<input name="name" required maxlength="80" autocomplete="name"></label>{% endif %}
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Password<input type="password" name="password" required {% if mode == "register" %}minlength="8" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %} maxlength="128"></label>
+      <button>{{ "Register" if mode == "register" else "Log in" }}</button>
+    </form>
+    <p>{% if mode == "register" %}Have an account? <a href="/login">Log in</a>{% else %}New here? <a href="/register">Create an account</a>{% endif %}</p>
+  </section>
+</div>
+{% endblock %}

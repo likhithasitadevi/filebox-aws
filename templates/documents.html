@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div><h1>Hello, {{ user.name }} 👋</h1><p>Here are your files.</p></div>
+  <div class="stats">
+    <div><strong>{{ docs|length }}</strong>File{{ '' if docs|length == 1 else 's' }}</div>
+    <div><strong>{{ used|size }}</strong>Used</div>
+  </div>
+</section>
+
+<label id="drop" class="drop">
+  <input id="picker" type="file" multiple>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+  <b>Drop files here or click to choose</b>
+  <span class="muted">Any file type, up to {{ max_mb }} MB each</span>
+</label>
+<progress id="bar" max="100" value="0" hidden></progress>
+<p id="message" class="note" role="status" hidden></p>
+
+{% if docs %}
+<input id="search" type="search" placeholder="🔍 Search by file name" aria-label="Search files">
+<ul class="files">
+  {% for d in docs %}
+  {% set ext = d.fileName.rsplit('.', 1)[-1]|lower if '.' in d.fileName else 'file' %}
+  {% set kind = 'image' if ext in ['jpg','jpeg','png','gif','webp','heic','svg'] else 'doc' if ext in ['pdf','doc','docx','txt','ppt','pptx','xls','xlsx','csv'] else 'media' if ext in ['mp3','mp4','mov','wav','mkv'] else 'zip' if ext in ['zip','rar','7z','gz'] else '' %}
+  <li data-name="{{ d.fileName|lower }}">
+    <span class="badge {{ kind }}" aria-hidden="true">{{ ext[:4] }}</span>
+    <div class="info"><b>{{ d.fileName }}</b><span class="muted">{{ d.size|size }} · {{ d.createdAt[:10] }}</span></div>
+    <div class="actions">
+      <a class="pill" href="/download/{{ d.documentId }}">Download</a>
+      <form method="post" action="/delete/{{ d.documentId }}" class="delete">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><button class="link danger">Delete</button>
+      </form>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<div class="card empty"><h2>Your box is empty</h2><p class="muted">Upload your first file above.</p></div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='app.js') }}" data-max="{{ max_bytes }}"></script>{% endblock %}

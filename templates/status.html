@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero server">
+  <div><h1 class="live">Live status</h1><p>This page was served by</p><strong>{{ instance }}</strong>
+  <p>{{ zone }}</p><p>Mode: {{ mode }} · App running for {{ uptime }} min · {{ served_at }}</p></div>
+</section>
+<div class="tiles">
+  {% for key, label in [('registrations','Registrations'), ('logins','Logins'), ('uploads','Uploads'), ('downloads','Downloads')] %}
+  <div class="card"><strong>{{ stats.get(key, 0) }}</strong><span class="muted">{{ label }}</span></div>
+  {% endfor %}
+</div>
+<p class="muted">Refresh the page to see which server answers.</p>
+{% endblock %}

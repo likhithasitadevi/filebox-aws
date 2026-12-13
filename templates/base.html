@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf" content="{{ csrf }}">
+  <title>FileBox</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 3h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>FileBox</a>
+    {% if user %}
+    <nav>
+      <a href="/documents" {% if request.path == '/documents' %}aria-current="page"{% endif %}>My files</a>
+      <a href="/profile" {% if request.path == '/profile' %}aria-current="page"{% endif %}>Profile</a>
+      <a href="/status" {% if request.path == '/status' %}aria-current="page"{% endif %}>Live status</a>
+      <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Log out</button></form>
+    </nav>
+    {% endif %}
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>Served by <b>{{ instance }}</b> · {{ zone }}</footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

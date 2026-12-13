@@ -1,0 +1,7 @@
+[
+  {
+    "AllowedOrigins": ["http://YOUR-ALB-DNS-NAME"],
+    "AllowedMethods": ["POST"],
+    "AllowedHeaders": ["*"]
+  }
+]

@@ -1,0 +1,15 @@
+[Unit]
+Description=FileBox
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=filebox
+WorkingDirectory=/opt/filebox
+EnvironmentFile=/etc/filebox.env
+LogsDirectory=filebox
+ExecStart=/opt/filebox/venv/bin/gunicorn --workers 3 --bind 127.0.0.1:8000 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
