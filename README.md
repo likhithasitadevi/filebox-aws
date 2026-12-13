@@ -56,6 +56,11 @@ python app.py
 ```
 Open http://localhost:8000. AWS setup steps are in [docs/SETUP.md](docs/SETUP.md).
 
+## What I learned
+- Keeping servers in private subnets behind a load balancer
+- Giving EC2 access through an IAM role instead of access keys
+- Checking the metric graph before choosing an alarm threshold
+
 ## Limitations
 - HTTP only (no domain or certificate), so it was used with test data
 - One NAT gateway, so outbound access depended on one Availability Zone
